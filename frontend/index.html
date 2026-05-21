@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Generate random inspirational quotes, save favorites, and browse your quote history. A beautiful, modern quote generator app.">
+    <title>QuoteForge — Inspirational Quote Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-gradient"></div>
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Main App Container -->
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header" id="app-header">
+            <div class="header-left">
+                <div class="logo">
+                    <svg class="logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8 8C8 8 6 14 6 18C6 22 9 24 12 24C10 20 10 16 12 12C14 8 8 8 8 8Z" fill="url(#grad1)" opacity="0.9"/>
+                        <path d="M20 8C20 8 18 14 18 18C18 22 21 24 24 24C22 20 22 16 24 12C26 8 20 8 20 8Z" fill="url(#grad2)" opacity="0.9"/>
+                        <defs>
+                            <linearGradient id="grad1" x1="6" y1="8" x2="12" y2="24" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#a78bfa"/>
+                                <stop offset="1" stop-color="#6d28d9"/>
+                            </linearGradient>
+                            <linearGradient id="grad2" x1="18" y1="8" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#818cf8"/>
+                                <stop offset="1" stop-color="#4f46e5"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <h1 class="logo-text">QuoteForge</h1>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="stats-badge" id="stats-badge">
+                    <span class="stats-icon">📊</span>
+                    <span class="stats-count" id="total-quotes">0</span>
+                    <span class="stats-label">quotes saved</span>
+                </div>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon sun">☀️</span>
+                    <span class="theme-icon moon">🌙</span>
+                    <div class="theme-slider"></div>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Quote Section -->
+            <section class="quote-section" id="quote-section">
+                <div class="quote-card" id="quote-card">
+                    <div class="quote-card-inner">
+                        <!-- Loading State -->
+                        <div class="loading-state" id="loading-state">
+                            <div class="loader">
+                                <div class="loader-ring"></div>
+                                <div class="loader-ring"></div>
+                                <div class="loader-ring"></div>
+                            </div>
+                            <p class="loading-text">Finding inspiration...</p>
+                        </div>
+
+                        <!-- Quote Content -->
+                        <div class="quote-content" id="quote-content">
+                            <div class="quote-mark quote-mark-open">"</div>
+                            <blockquote class="quote-text" id="quote-text">
+                                Click the button below to generate your first inspirational quote
+                            </blockquote>
+                            <div class="quote-mark quote-mark-close">"</div>
+                            <div class="quote-author" id="quote-author">
+                                <span class="author-dash">—</span>
+                                <span class="author-name" id="author-name">QuoteForge</span>
+                            </div>
+                        </div>
+
+                        <!-- Quote Actions -->
+                        <div class="quote-actions" id="quote-actions">
+                            <button class="action-btn copy-btn" id="copy-btn" title="Copy quote">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                    <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                                </svg>
+                                <span class="action-label">Copy</span>
+                            </button>
+                            <button class="action-btn fav-btn" id="fav-btn" title="Toggle favorite" disabled>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+                                </svg>
+                                <span class="action-label">Favorite</span>
+                            </button>
+                            <button class="action-btn share-btn" id="share-btn" title="Share quote">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+                                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                                </svg>
+                                <span class="action-label">Share</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Generate Button -->
+                <button class="generate-btn" id="generate-btn">
+                    <span class="btn-sparkle">✨</span>
+                    <span class="btn-text">Generate New Quote</span>
+                    <span class="btn-sparkle">✨</span>
+                    <div class="btn-glow"></div>
+                </button>
+            </section>
+
+            <!-- History Section -->
+            <section class="history-section" id="history-section">
+                <div class="history-header">
+                    <h2 class="history-title">
+                        <svg class="history-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/>
+                        </svg>
+                        Quote History
+                    </h2>
+                    <div class="history-controls">
+                        <div class="filter-group">
+                            <select class="author-filter" id="author-filter">
+                                <option value="">All Authors</option>
+                            </select>
+                        </div>
+                        <button class="clear-history-btn" id="clear-history-btn" title="Clear all history">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="3,6 5,6 21,6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>
+                            </svg>
+                            <span>Clear All</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- History List -->
+                <div class="history-list" id="history-list">
+                    <div class="empty-state" id="empty-state">
+                        <div class="empty-icon">📝</div>
+                        <p class="empty-text">No quotes yet</p>
+                        <p class="empty-subtext">Generate your first quote to start building your collection</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Confirm Modal -->
+    <div class="modal-overlay" id="confirm-modal">
+        <div class="modal-card">
+            <h3 class="modal-title" id="modal-title">Clear History</h3>
+            <p class="modal-text" id="modal-text">Are you sure you want to delete all saved quotes? This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button class="modal-btn modal-cancel" id="modal-cancel">Cancel</button>
+                <button class="modal-btn modal-confirm" id="modal-confirm">Delete All</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
